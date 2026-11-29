@@ -8600,6 +8600,9 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     check_elf_files: false,
     prefer: true,
+    shared_libs: [
+        "libbluetooth_audio_session_aidl",
+    ],
     soc_specific: true,
 }
 
