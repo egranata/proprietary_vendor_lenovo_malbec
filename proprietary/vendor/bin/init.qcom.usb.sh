@@ -63,7 +63,7 @@ if [ "$(getprop ro.build.type)" != "user" ]; then
           *)
 	      case "$(getprop ro.baseband)" in
 	      "apq")
-	          setprop persist.vendor.usb.config diag,adb
+	          setprop persist.vendor.usb.config adb
 	      ;;
 	      *)
 	      case "$soc_hwplatform" in
@@ -140,6 +140,13 @@ if [ "$(getprop persist.vendor.usb.config)" == "diag,serial_cdev,rmnet,dpl,qdss,
      ! -d /config/usb_gadget/g1/functions/qdss.qdss ]; then
       setprop persist.vendor.usb.config diag,serial_cdev,rmnet,dpl,adb
 fi
+
+# malbec does not ship diag-router, so ffs.diag never binds ep0 and blocks UDC pullup.
+case "$(getprop persist.vendor.usb.config)" in
+    *diag*)
+        setprop persist.vendor.usb.config adb
+        ;;
+esac
 
 # Start peripheral mode on primary USB controllers for Automotive platforms
 case "$soc_machine" in
